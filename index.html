@@ -62,6 +62,11 @@
 .dark .project-photo{border:1px solid #ffffff35}
 @media(max-width:720px){.hero{min-height:0}.hero::before{display:none}.hero-photo{position:static;height:auto}.hero h1{max-width:none}.hero-copy{padding-block:1.65rem 2.25rem}.dining-gallery,.sim-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.gallery{grid-template-columns:minmax(0,1fr)}}
+  .membership-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:1.25rem 0; }
+  .membership-grid .card { border-top:3px solid var(--gold); padding:.65rem; text-align:center; }
+  .membership-grid img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain; margin-bottom:.45rem; }
+  .membership-grid h3 { margin:0; overflow-wrap:anywhere; }
+  @media(max-width:720px) { .membership-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 </style>
 </head>
 <body>
@@ -76,7 +81,7 @@
       <a href="#bays" class="" data-en="Golf Experience" data-th="ประสบการณ์กอล์ฟ" data-cn="高尔夫体验">Golf Experience</a>
       <a href="#simulator" class="" data-en="Golf Simulator" data-th="กอล์ฟซิมูเลเตอร์" data-cn="高尔夫模拟器">Golf Simulator</a>
       <a href="#dining" class="" data-en="Dining &amp; Bar" data-th="อาหารและบาร์" data-cn="餐饮与酒吧">Dining &amp; Bar</a>
-      <a href="membership.html" class="" data-en="Membership" data-th="สมาชิก" data-cn="会员">Membership</a>
+      <a href="#membership" class="" data-en="Membership" data-th="สมาชิก" data-cn="会员">Membership</a>
       <a href="#contact" class="" data-en="Contact" data-th="ติดต่อ" data-cn="联系我们">Contact</a>
       <a href="#booking" class="button" data-en="Demo Booking" data-th="ทดลองจอง" data-cn="预订演示">Demo Booking</a>
     </nav>
@@ -176,6 +181,20 @@
       </div>
       <div id="summary" role="status" aria-atomic="true"></div>
     </form>
+  </div></section>
+  <section id="membership" aria-labelledby="membership-title"><div class="wrap">
+    <h2 id="membership-title" data-en="Membership" data-th="สมาชิก" data-cn="会员">Membership</h2>
+    <p data-en="Explore the Golf One Drive Club membership tiers." data-th="รู้จักระดับสมาชิกของ Golf One Drive Club" data-cn="了解 Golf One Drive Club 的会员等级。">Explore the Golf One Drive Club membership tiers.</p>
+    <div class="membership-grid">
+      <article class="card"><img src="General_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="General" data-th="เจเนอรัล" data-cn="普通会员">General</h3></article>
+      <article class="card"><img src="Silver_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="Silver" data-th="ซิลเวอร์" data-cn="银卡会员">Silver</h3></article>
+      <article class="card"><img src="Gold_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="Gold" data-th="โกลด์" data-cn="金卡会员">Gold</h3></article>
+      <article class="card"><img src="Platinum_F.png" alt="" loading="lazy" decoding="async" width="1514" height="1039"><h3 data-en="Platinum" data-th="แพลทินัม" data-cn="白金会员">Platinum</h3></article>
+    </div>
+    <div class="actions">
+      <a class="button" href="https://member.chococrm.com/?brandRef=B9YUHLPSCCUP" data-en="Join or sign in with Choco" data-th="สมัครสมาชิก / เข้าสู่ระบบ" data-cn="注册会员 / 登录">Join or sign in with Choco</a>
+      <a href="#contact" data-en="Ask about membership" data-th="สอบถามเรื่องสมาชิก" data-cn="咨询会员事宜">Ask about membership</a>
+    </div>
   </div></section>
   <section id="contact" aria-labelledby="contact-title"><div class="wrap">
     <h2 id="contact-title" data-en="Contact" data-th="ติดต่อ" data-cn="联系我们">Contact</h2>
