@@ -67,6 +67,10 @@
   .membership-grid img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain; margin-bottom:.45rem; }
   .membership-grid h3 { margin:0; overflow-wrap:anywhere; }
   @media(max-width:720px) { .membership-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .tier-fee { margin:.3rem 0 .65rem; font-weight:750; }
+  .tier-benefits { margin:0; text-align:start; color:#4d5662; font-size:.94rem; }
+  .membership-note { font-size:.94rem; max-width:72ch; }
+  @media(max-width:460px) { .membership-grid { grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
 <body>
@@ -186,11 +190,24 @@
     <h2 id="membership-title" data-en="Membership" data-th="สมาชิก" data-cn="会员">Membership</h2>
     <p data-en="Explore the Golf One Drive Club membership tiers." data-th="รู้จักระดับสมาชิกของ Golf One Drive Club" data-cn="了解 Golf One Drive Club 的会员等级。">Explore the Golf One Drive Club membership tiers.</p>
     <div class="membership-grid">
-      <article class="card"><img src="General_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="General" data-th="เจเนอรัล" data-cn="普通会员">General</h3></article>
-      <article class="card"><img src="Silver_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="Silver" data-th="ซิลเวอร์" data-cn="银卡会员">Silver</h3></article>
-      <article class="card"><img src="Gold_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="Gold" data-th="โกลด์" data-cn="金卡会员">Gold</h3></article>
-      <article class="card"><img src="Platinum_F.png" alt="" loading="lazy" decoding="async" width="1514" height="1039"><h3 data-en="Platinum" data-th="แพลทินัม" data-cn="白金会员">Platinum</h3></article>
+      <article class="card"><img src="General_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="General" data-th="เจเนอรัล" data-cn="普通会员">General</h3>
+        <p class="tier-fee" data-en="No annual fee" data-th="ไม่มีค่าสมัครรายปี" data-cn="免年费">No annual fee</p>
+        <p class="tier-benefits" data-en="Earn points on golf, restaurant and bar visits and redeem them for discounts." data-th="สะสมแต้มจากการใช้บริการกอล์ฟ ห้องอาหาร และบาร์ เพื่อนำไปแลกส่วนลด" data-cn="打球、用餐或在酒吧消费可累积积分，兑换折扣。">Earn points on golf, restaurant and bar visits and redeem them for discounts.</p>
+      </article>
+      <article class="card"><img src="Silver_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="Silver" data-th="ซิลเวอร์" data-cn="银卡会员">Silver</h3>
+        <p class="tier-fee" data-en="฿50,000 / year" data-th="50,000 บาท/ปี" data-cn="每年 50,000 泰铢">฿50,000 / year</p>
+        <p class="tier-benefits" data-en="Off-peak play during designated hours. Book 7 days ahead. Includes ฿20,000/year in dining and beverage credit and 2 Golf Starter Sessions/year." data-th="เล่นกอล์ฟช่วง Off-Peak ตามเวลาที่กำหนด จองล่วงหน้าได้ 7 วัน รับเครดิตอาหารและเครื่องดื่ม 20,000 บาท/ปี และ Golf Starter Session 2 ครั้ง/ปี" data-cn="指定非高峰时段可打球，提前 7 天预订。每年享 20,000 泰铢餐饮额度及 2 次高尔夫入门课程。">Off-peak play during designated hours. Book 7 days ahead. Includes ฿20,000/year in dining and beverage credit and 2 Golf Starter Sessions/year.</p>
+      </article>
+      <article class="card"><img src="Gold_F.png" alt="" loading="lazy" decoding="async" width="1515" height="1038"><h3 data-en="Gold" data-th="โกลด์" data-cn="金卡会员">Gold</h3>
+        <p class="tier-fee" data-en="฿120,000 / year" data-th="120,000 บาท/ปี" data-cn="每年 120,000 泰铢">฿120,000 / year</p>
+        <p class="tier-benefits" data-en="Play at any time. Book 14 days ahead. Includes ฿50,000/year in dining and beverage credit, 4 Golf Starter Sessions/year and 15% off VVIP Zone or Simulator Room upgrades." data-th="เล่นกอล์ฟได้ทุกช่วงเวลา จองล่วงหน้าได้ 14 วัน รับเครดิตอาหารและเครื่องดื่ม 50,000 บาท/ปี และ Golf Starter Session 4 ครั้ง/ปี พร้อมส่วนลดอัปเกรด VVIP Zone หรือ Simulator Room 15%" data-cn="所有营业时段均可打球，提前 14 天预订。每年享 50,000 泰铢餐饮额度及 4 次高尔夫入门课程，升级 VVIP 专区或模拟器室享 85 折。">Play at any time. Book 14 days ahead. Includes ฿50,000/year in dining and beverage credit, 4 Golf Starter Sessions/year and 15% off VVIP Zone or Simulator Room upgrades.</p>
+      </article>
+      <article class="card"><img src="Platinum_F.png" alt="" loading="lazy" decoding="async" width="1514" height="1039"><h3 data-en="Platinum" data-th="แพลทินัม" data-cn="白金会员">Platinum</h3>
+        <p class="tier-fee" data-en="฿200,000 / year" data-th="200,000 บาท/ปี" data-cn="每年 200,000 泰铢">฿200,000 / year</p>
+        <p class="tier-benefits" data-en="Play at any time. Book 30 days ahead. Includes ฿100,000/year in dining and beverage credit, 6 Golf Starter Sessions/year and 25% off VVIP Zone or Simulator Room upgrades." data-th="เล่นกอล์ฟได้ทุกช่วงเวลา จองล่วงหน้าได้ 30 วัน รับเครดิตอาหารและเครื่องดื่ม 100,000 บาท/ปี และ Golf Starter Session 6 ครั้ง/ปี พร้อมส่วนลดอัปเกรด VVIP Zone หรือ Simulator Room 25%" data-cn="所有营业时段均可打球，提前 30 天预订。每年享 100,000 泰铢餐饮额度及 6 次高尔夫入门课程，升级 VVIP 专区或模拟器室享 75 折。">Play at any time. Book 30 days ahead. Includes ฿100,000/year in dining and beverage credit, 6 Golf Starter Sessions/year and 25% off VVIP Zone or Simulator Room upgrades.</p>
+      </article>
     </div>
+    <p class="membership-note muted" data-en="Silver, Gold and Platinum members get 10% off at the Golf Shop. Free Bay use is limited to once per day, subject to terms and quotas." data-th="สมาชิก Silver, Gold และ Platinum รับส่วนลด Golf Shop 10% สิทธิ์ Free Bay จำกัด 1 ครั้งต่อวัน ตามเงื่อนไขและโควตาที่กำหนด" data-cn="银卡、金卡和白金会员在高尔夫用品店享 9 折。免费打位每日限使用 1 次，须遵守相关条款及名额限制。">Silver, Gold and Platinum members get 10% off at the Golf Shop. Free Bay use is limited to once per day, subject to terms and quotas.</p>
     <div class="actions">
       <a class="button" href="https://member.chococrm.com/?brandRef=B9YUHLPSCCUP" data-en="Join or sign in with Choco" data-th="สมัครสมาชิก / เข้าสู่ระบบ" data-cn="注册会员 / 登录">Join or sign in with Choco</a>
       <a href="#contact" data-en="Ask about membership" data-th="สอบถามเรื่องสมาชิก" data-cn="咨询会员事宜">Ask about membership</a>
