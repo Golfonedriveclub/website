@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golf One Drive Club</title>
+<style>
+  :root { --navy:#101D30; --gold:#D5BB85; --ivory:#F8F7F4; --line:#ded8cb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ivory); color:var(--navy); font:1rem/1.6 system-ui,sans-serif; }
+  header, footer, .hero, .dark { background:var(--navy); color:var(--ivory); }
+  .wrap { width:min(1120px, calc(100% - 2rem)); margin:auto; }
+  .top, .brand, nav, .actions { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .top { justify-content:space-between; padding-block:.9rem; }
+  .brand { font-weight:750; letter-spacing:.05em; text-decoration:none; }
+  .brand img { width:52px; height:52px; object-fit:cover; border-radius:50%; }
+  nav { gap:.35rem 1.15rem; padding-bottom:.9rem; }
+  nav a { text-decoration:none; padding:.25rem 0; }
+  a { color:inherit; text-underline-offset:.24em; }
+  nav a:hover, .dark a:hover { color:var(--gold); }
+  :focus-visible { outline:3px solid #8b641e; outline-offset:4px; }
+  header :focus-visible, .dark :focus-visible, .hero :focus-visible { outline-color:var(--gold); }
+  .hero { border-top:1px solid #ffffff28; background:radial-gradient(ellipse at 90% 15%, #29394d 0%, var(--navy) 66%); padding:clamp(3rem,10vw,8rem) 0; }
+  .hero p { max-width:58ch; }
+  .hero h1 { color:var(--gold); max-width:14ch; font:500 clamp(2.8rem,8vw,6rem)/1.04 Georgia,serif; }
+  h1, h2, h3, p { margin:0 0 .85rem; }
+  h2 { font:500 clamp(2rem,4vw,3.1rem)/1.2 Georgia,serif; }
+  h3 { font-size:1.3rem; }
+  section, footer { padding:clamp(2.5rem,6vw,5rem) 0; }
+  section + section { border-top:1px solid var(--line); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 265px),1fr)); gap:1rem; margin-block:1.2rem; }
+  .card { background:#fff; color:var(--navy); border:1px solid var(--line); border-radius:12px; padding:clamp(1rem,3vw,1.7rem); }
+  .card dl div { display:flex; align-items:baseline; justify-content:space-between; gap:.65rem; border-bottom:1px solid var(--line); padding:.4rem 0; }
+  dd { margin:0; font-weight:750; }
+  .muted { color:#4d5662; }
+  .dark .muted { color:var(--ivory); }
+  .button, button { display:inline-block; background:var(--gold); color:var(--navy); border:1px solid transparent; border-radius:7px; padding:.65rem 1rem; font:inherit; font-weight:750; text-decoration:none; cursor:pointer; }
+  .button:hover, button:hover { background:#e4cca1; }
+  .secondary { background:transparent; border-color:#918675; }
+  form .grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 190px),1fr)); }
+  label { display:block; font-weight:650; }
+  select, input { width:100%; min-height:44px; background:#fff; color:var(--navy); border:1px solid #918675; border-radius:6px; padding:.5rem; font:inherit; }
+  #language, #time, #duration { width:auto; max-width:100%; }
+  .notice { padding:.85rem 1rem; border-left:4px solid var(--gold); background:#f1eadb; }
+  .notice p:last-child { margin-bottom:0; }
+  #error { color:#9a261f; font-weight:700; }
+  #estimate { font-size:1.35rem; font-weight:750; }
+  #summary:not(:empty) { margin-top:1rem; padding:1rem; background:#f1eadb; border-radius:7px; }
+  footer p { margin:0; }
+</style>
+</head>
+<body>
+<header id="home">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#home"><img src="Logo2.jpg" alt="" width="52" height="52">Golf One Drive Club</a>
+      <div><label for="language" data-en="Language" data-th="ภาษา" data-cn="语言">Language</label><select id="language"><option value="en" lang="en">English</option><option value="th" lang="th">ไทย</option><option value="zh-Hans" lang="zh-Hans">中文</option></select></div>
+    </div>
+    <nav aria-label="Main navigation" data-label-en="Main navigation" data-label-th="เมนูหลัก" data-label-cn="主导航">
+      <a href="#home" class="" data-en="Home" data-th="หน้าแรก" data-cn="首页">Home</a>
+      <a href="#bays" class="" data-en="Golf Experience" data-th="ประสบการณ์กอล์ฟ" data-cn="高尔夫体验">Golf Experience</a>
+      <a href="#simulator" class="" data-en="Golf Simulator" data-th="กอล์ฟซิมูเลเตอร์" data-cn="高尔夫模拟器">Golf Simulator</a>
+      <a href="#dining" class="" data-en="Dining &amp; Bar" data-th="อาหารและบาร์" data-cn="餐饮与酒吧">Dining &amp; Bar</a>
+      <a href="membership.html" class="" data-en="Membership" data-th="สมาชิก" data-cn="会员">Membership</a>
+      <a href="#contact" class="" data-en="Contact" data-th="ติดต่อ" data-cn="联系我们">Contact</a>
+      <a href="#booking" class="button" data-en="Demo Booking" data-th="ทดลองจอง" data-cn="预订演示">Demo Booking</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="club-title">
+    <div class="wrap">
+      <h1 id="club-title">Golf One Drive Club</h1>
+      <p  data-en="Practice in a Standard Bay, play in a VVIP Zone or try an indoor Golf Simulator." data-th="ซ้อมวงสวิงที่เบย์มาตรฐาน เล่นในโซน VVIP หรือออกรอบจำลองในห้องกอล์ฟซิมูเลเตอร์" data-cn="在标准打位练习挥杆，在 VVIP 专区打球，或体验室内高尔夫模拟器。">Practice in a Standard Bay, play in a VVIP Zone or try an indoor Golf Simulator.</p>
+      <p  data-en="Golf facilities open daily, 09:00–23:00 (Thailand time)." data-th="บริการกอล์ฟเปิดทุกวัน 09:00–23:00 น. ตามเวลาประเทศไทย" data-cn="高尔夫设施每日 09:00–23:00 开放（泰国时间）。">Golf facilities open daily, 09:00–23:00 (Thailand time).</p>
+      <a href="#booking" class="button" data-en="Try demo booking" data-th="ทดลองใช้ระบบจอง" data-cn="试用预订演示">Try demo booking</a>
+    </div>
+  </section>
+  <section id="bays" aria-labelledby="bays-title"><div class="wrap">
+    <h2 id="bays-title" data-en="Golf Experience" data-th="ประสบการณ์กอล์ฟ" data-cn="高尔夫体验">Golf Experience</h2>
+    <div class="grid"><article class="card">
+  <h3  data-en="Standard Bay" data-th="เบย์มาตรฐาน" data-cn="标准打位">Standard Bay</h3>
+  <p  data-en="26 bays on floors 1–2 (01–26). Unlimited golf balls during your booked time." data-th="26 เบย์ ชั้น 1–2 (01–26) ใช้ลูกกอล์ฟได้ไม่จำกัดภายในเวลาที่จอง" data-cn="1–2 层共 26 个打位（01–26 号），预订时段内可不限量使用高尔夫球。">26 bays on floors 1–2 (01–26). Unlimited golf balls during your booked time.</p>
+  <dl><div><dt  data-en="Mon–Thu" data-th="จันทร์–พฤหัสบดี" data-cn="周一至周四">Mon–Thu</dt><dd>฿450</dd></div><div><dt  data-en="Fri–Sun" data-th="ศุกร์–อาทิตย์" data-cn="周五至周日">Fri–Sun</dt><dd>฿600</dd></div></dl>
+  <p class="muted" data-en="per bay / hour" data-th="ต่อเบย์ / ชั่วโมง" data-cn="每打位 / 小时">per bay / hour</p>
+  <a href="#booking" data-service="standard" data-en="Try booking" data-th="ทดลองจอง" data-cn="试用预订">Try booking</a>
+</article>
+<article class="card">
+  <h3  data-en="VVIP Zone" data-th="โซน VVIP" data-cn="VVIP 专区">VVIP Zone</h3>
+  <p  data-en="6 zones on floor 3, with 2 bays per zone." data-th="6 โซนบนชั้น 3 โซนละ 2 เบย์" data-cn="3 层共 6 个专区，每区设 2 个打位。">6 zones on floor 3, with 2 bays per zone.</p>
+  <dl><div><dt  data-en="Mon–Thu" data-th="จันทร์–พฤหัสบดี" data-cn="周一至周四">Mon–Thu</dt><dd>฿1,700</dd></div><div><dt  data-en="Fri–Sun" data-th="ศุกร์–อาทิตย์" data-cn="周五至周日">Fri–Sun</dt><dd>฿2,500</dd></div></dl>
+  <p class="muted" data-en="per zone / hour" data-th="ต่อโซน / ชั่วโมง" data-cn="每区 / 小时">per zone / hour</p>
+  <a href="#booking" data-service="vvip" data-en="Try booking" data-th="ทดลองจอง" data-cn="试用预订">Try booking</a>
+</article></div>
+    <p class="muted" data-en="Preliminary prices exclude VAT and service charge." data-th="ราคาเบื้องต้นยังไม่รวม VAT และค่าบริการ" data-cn="以上为暂定价格，未含增值税及服务费。">Preliminary prices exclude VAT and service charge.</p>
+  </div></section>
+  <section id="simulator" aria-labelledby="sim-title"><div class="wrap">
+    <h2 id="sim-title" data-en="Golf Simulator" data-th="กอล์ฟซิมูเลเตอร์" data-cn="高尔夫模拟器">Golf Simulator</h2>
+    <div class="grid"><article class="card">
+  <h3  data-en="Golf Simulator" data-th="ห้องกอล์ฟซิมูเลเตอร์" data-cn="高尔夫模拟器">Golf Simulator</h3>
+  <p  data-en="2 simulator rooms on floor 2." data-th="2 ห้องบนชั้น 2" data-cn="2 层设有 2 间模拟器室。">2 simulator rooms on floor 2.</p>
+  <dl><div><dt  data-en="Mon–Thu" data-th="จันทร์–พฤหัสบดี" data-cn="周一至周四">Mon–Thu</dt><dd>฿1,200</dd></div><div><dt  data-en="Fri–Sun" data-th="ศุกร์–อาทิตย์" data-cn="周五至周日">Fri–Sun</dt><dd>฿1,500</dd></div></dl>
+  <p class="muted" data-en="per room / hour" data-th="ต่อห้อง / ชั่วโมง" data-cn="每间 / 小时">per room / hour</p>
+  <a href="#booking" data-service="sim" data-en="Try booking" data-th="ทดลองจอง" data-cn="试用预订">Try booking</a>
+</article></div>
+    <p class="muted" data-en="Preliminary prices exclude VAT and service charge." data-th="ราคาเบื้องต้นยังไม่รวม VAT และค่าบริการ" data-cn="以上为暂定价格，未含增值税及服务费。">Preliminary prices exclude VAT and service charge.</p>
+  </div></section>
+  <section id="dining" class="dark" aria-labelledby="dining-title"><div class="wrap">
+    <h2 id="dining-title" data-en="Dining &amp; Bar" data-th="อาหารและบาร์" data-cn="餐饮与酒吧">Dining &amp; Bar</h2>
+    <p  data-en="Café, Restaurant and Bar &amp; Club. Contact us on LINE for menu and opening details." data-th="คาเฟ่ ร้านอาหาร และบาร์แอนด์คลับ สอบถามเมนูและเวลาเปิดทาง LINE" data-cn="设有咖啡厅、餐厅及酒吧俱乐部。菜单和营业时间请通过 LINE 咨询。">Café, Restaurant and Bar &amp; Club. Contact us on LINE for menu and opening details.</p>
+    <a href="#contact" class="" data-en="Contact Dining &amp; Bar" data-th="ติดต่อฝ่ายอาหารและบาร์" data-cn="咨询餐饮与酒吧">Contact Dining &amp; Bar</a>
+  </div></section>
+  <section id="booking" aria-labelledby="booking-title"><div class="wrap">
+    <h2 id="booking-title" data-en="Demo Booking" data-th="ทดลองจอง" data-cn="预订演示">Demo Booking</h2>
+    <div class="notice"><p  data-en="Demo only. No live availability, payment or confirmed reservation." data-th="ระบบจองทดลองเท่านั้น ไม่มีการตรวจสอบคิวว่างจริง ไม่มีการชำระเงินหรือยืนยันการจอง" data-cn="仅供演示。无法查询实时空位、付款或确认预订。">Demo only. No live availability, payment or confirmed reservation.</p><p  data-en="Choose a service and a 1- or 2-hour slot. Dates and times use Thailand time." data-th="เลือกบริการและรอบ 1 หรือ 2 ชั่วโมง วันที่และเวลาอ้างอิงตามเวลาประเทศไทย" data-cn="请选择服务及 1 或 2 小时时段。日期和时间均以泰国时间为准。">Choose a service and a 1- or 2-hour slot. Dates and times use Thailand time.</p></div>
+    <noscript><p>Enable JavaScript to use the booking demo and language selector. เปิด JavaScript เพื่อทดลองจองและสลับภาษา。请启用 JavaScript 以试用预订和切换语言。</p></noscript>
+    <form id="reservationForm" class="card" novalidate hidden>
+      <div class="grid">
+        <div><label for="service" data-en="Service" data-th="บริการ" data-cn="服务">Service</label><select id="service"><option value="standard" data-en="Standard Bay" data-th="เบย์มาตรฐาน" data-cn="标准打位">Standard Bay</option><option value="vvip" data-en="VVIP Zone" data-th="โซน VVIP" data-cn="VVIP 专区">VVIP Zone</option><option value="sim" data-en="Golf Simulator" data-th="ห้องกอล์ฟซิมูเลเตอร์" data-cn="高尔夫模拟器">Golf Simulator</option></select></div>
+        <div><label for="unit" data-en="Bay, zone or room" data-th="เบย์ โซน หรือห้อง" data-cn="打位、专区或房间">Bay, zone or room</label><select id="unit" required></select></div>
+        <div><label for="date" data-en="Date" data-th="วันที่" data-cn="日期">Date</label><input type="date" id="date" required></div>
+        <div><label for="time" data-en="Start time" data-th="เวลาเริ่ม" data-cn="开始时间">Start time</label><select id="time"></select></div>
+        <div><label for="duration" data-en="Duration" data-th="ระยะเวลา" data-cn="时长">Duration</label><select id="duration"></select></div>
+      </div>
+      <div class="notice" aria-live="polite"><p  data-en="Estimated total" data-th="ยอดรวมโดยประมาณ" data-cn="预估总价">Estimated total</p><p id="estimate">—</p><p  data-en="Preliminary prices exclude VAT and service charge." data-th="ราคาเบื้องต้นยังไม่รวม VAT และค่าบริการ" data-cn="以上为暂定价格，未含增值税及服务费。">Preliminary prices exclude VAT and service charge.</p></div>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button type="submit" data-en="View demo summary" data-th="ดูสรุปการจองทดลอง" data-cn="查看演示摘要">View demo summary</button>
+        <button type="reset" class="secondary" data-en="Reset" data-th="เริ่มใหม่" data-cn="重置">Reset</button>
+      </div>
+      <div id="summary" role="status" aria-atomic="true"></div>
+    </form>
+  </div></section>
+  <section id="contact" aria-labelledby="contact-title"><div class="wrap">
+    <h2 id="contact-title" data-en="Contact" data-th="ติดต่อ" data-cn="联系我们">Contact</h2>
+    <p  data-en="Contact Golf One Drive Club on LINE Official Account." data-th="ติดต่อ Golf One Drive Club ทางบัญชี LINE Official Account" data-cn="通过 LINE 官方账号联系 Golf One Drive Club。">Contact Golf One Drive Club on LINE Official Account.</p>
+    <a class="button" href="https://line.me/R/ti/p/%40837yjjsq">LINE OA @837yjjsq</a>
+  </div></section>
+</main>
+<footer><div class="wrap"><p>© Golf One Drive Club</p></div></footer>
+<script>
+'use strict';
+
+const rates = {"standard":[450,600],"vvip":[1700,2500],"sim":[1200,1500]};
+const openingHour = 9;
+const closingHour = 23;
+const labels = {
+  en: {
+    pick: 'Select a bay, zone or room', bay: 'Bay', vvip: 'VVIP Zone', sim: 'Simulator Room',
+    floor: 'Floor', hour: '1 hour', hours: '2 hours',
+    dateError: 'Choose today or a future date.',
+    timeError: 'Choose a 1- or 2-hour slot within 09:00–23:00.',
+    demo: 'Demo summary. No live availability, payment or confirmed reservation.',
+    fees: 'Preliminary total before VAT and service charge'
+  },
+  th: {
+    pick: 'เลือกเบย์ โซน หรือห้อง', bay: 'เบย์', vvip: 'โซน VVIP', sim: 'ห้องซิมูเลเตอร์',
+    floor: 'ชั้น', hour: '1 ชั่วโมง', hours: '2 ชั่วโมง',
+    dateError: 'เลือกวันที่ตั้งแต่วันนี้เป็นต้นไป',
+    timeError: 'เลือกรอบ 1 หรือ 2 ชั่วโมงภายในเวลา 09:00–23:00 น.',
+    demo: 'สรุปการจองทดลอง ไม่มีการตรวจสอบคิวว่างจริง ไม่มีการชำระเงินหรือยืนยันการจอง',
+    fees: 'ยอดรวมเบื้องต้นก่อน VAT และค่าบริการ'
+  },
+  'zh-Hans': {
+    pick: '请选择打位、专区或房间', bay: '打位', vvip: 'VVIP 专区', sim: '模拟器室',
+    floor: '楼层', hour: '1 小时', hours: '2 小时',
+    dateError: '请选择今天或之后的日期。',
+    timeError: '请选择 09:00–23:00 内的 1 或 2 小时时段。',
+    demo: '预订演示摘要。无法查询实时空位、付款或确认预订。',
+    fees: '未含增值税及服务费的暂定总价'
+  }
+};
+const fields = Object.fromEntries(
+  ['reservationForm', 'service', 'unit', 'date', 'time', 'duration', 'language', 'estimate', 'error', 'summary']
+    .map(id => [id, document.getElementById(id)])
+);
+let language = 'en';
+let showSummary = false;
+let showError = false;
+
+function thailandToday() {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return [values.year, values.month, values.day].join('-');
+}
+
+function twoDigits(value) {
+  return String(value).padStart(2, '0');
+}
+
+function clock(hour) {
+  return twoDigits(hour) + ':00';
+}
+
+function money(amount) {
+  return new Intl.NumberFormat(language, {
+    style: 'currency', currency: 'THB', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0
+  }).format(amount);
+}
+
+function setUnits(previous = '') {
+  const copy = labels[language];
+  fields.unit.replaceChildren(new Option(copy.pick, ''));
+  const addGroup = (floor, first, last, label) => {
+    const group = document.createElement('optgroup');
+    group.label = copy.floor + ' ' + floor;
+    for (let number = first; number <= last; number++) {
+      group.append(new Option(label + ' ' + twoDigits(number), String(number)));
+    }
+    fields.unit.append(group);
+  };
+  switch (fields.service.value) {
+    case 'standard':
+      addGroup(1, 1, 13, copy.bay);
+      addGroup(2, 14, 26, copy.bay);
+      break;
+    case 'vvip':
+      addGroup(3, 1, 6, copy.vvip);
+      break;
+    case 'sim':
+      addGroup(2, 1, 2, copy.sim);
+      break;
+  }
+  fields.unit.value = previous;
+}
+
+function setDurations() {
+  const duration = fields.duration.value;
+  const copy = labels[language];
+  fields.duration.replaceChildren(new Option(copy.hour, '1'));
+  if (Number(fields.time.value) + 2 <= closingHour) {
+    fields.duration.append(new Option(copy.hours, '2'));
+  }
+  fields.duration.value = duration === '2' && fields.duration.options.length === 2 ? '2' : '1';
+}
+
+function bookingDetails() {
+  const service = fields.service.value;
+  const day = fields.date.valueAsDate;
+  const start = Number(fields.time.value);
+  const duration = Number(fields.duration.value);
+  const end = start + duration;
+  fields.date.min = thailandToday();
+  if (!day || fields.date.value < fields.date.min) return { error: 'dateError' };
+  if (!Number.isInteger(start) || start < openingHour || ![1, 2].includes(duration) || end > closingHour) {
+    return { error: 'timeError' };
+  }
+  if (!fields.unit.value || !Object.hasOwn(rates, service)) return { error: 'pick' };
+  const peak = [0, 5, 6].includes(day.getUTCDay());
+  return { day, start, end, total: rates[service][Number(peak)] * duration };
+}
+
+function renderBooking() {
+  const details = bookingDetails();
+  const copy = labels[language];
+  fields.error.textContent = showError && details.error ? copy[details.error] : '';
+  fields.estimate.textContent = details.error ? '—' : money(details.total);
+  fields.summary.replaceChildren();
+  if (!showSummary || details.error) return;
+
+  const date = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(details.day);
+  const unit = fields.unit.selectedOptions[0];
+  const summaryTitle = document.createElement('p');
+  const summarySelection = document.createElement('p');
+  const summaryTotal = document.createElement('strong');
+  summaryTitle.textContent = copy.demo;
+  summarySelection.textContent = [
+    unit.textContent, unit.parentElement.label, date, clock(details.start) + '–' + clock(details.end)
+  ].join(' · ');
+  summaryTotal.textContent = copy.fees + ' · ' + money(details.total);
+  fields.summary.append(summaryTitle, summarySelection, summaryTotal);
+}
+
+function updateSelection() {
+  showSummary = false;
+  showError = false;
+  renderBooking();
+}
+
+function selectService(service) {
+  if (fields.service.value !== service) fields.service.value = service;
+  setUnits();
+  updateSelection();
+}
+
+function setLanguage() {
+  language = fields.language.value;
+  document.documentElement.lang = language;
+  const key = language === 'zh-Hans' ? 'cn' : language;
+  document.querySelectorAll('[data-en]').forEach(element => {
+    element.textContent = element.dataset[key];
+  });
+  const nav = document.querySelector('nav');
+  nav.setAttribute('aria-label', nav.getAttribute('data-label-' + key));
+  setUnits(fields.unit.value);
+  setDurations();
+  renderBooking();
+}
+
+for (let hour = openingHour; hour < closingHour; hour++) {
+  fields.time.append(new Option(clock(hour), String(hour)));
+}
+fields.service.addEventListener('change', () => selectService(fields.service.value));
+document.querySelectorAll('[data-service]').forEach(link => {
+  link.addEventListener('click', () => selectService(link.dataset.service));
+});
+fields.time.addEventListener('change', () => {
+  setDurations();
+  updateSelection();
+});
+[fields.unit, fields.date, fields.duration].forEach(field => field.addEventListener('input', updateSelection));
+fields.language.addEventListener('change', setLanguage);
+fields.reservationForm.addEventListener('submit', event => {
+  event.preventDefault();
+  showError = true;
+  showSummary = true;
+  renderBooking();
+});
+function resetBooking() {
+  fields.date.value = thailandToday();
+  fields.time.value = String(openingHour);
+  fields.duration.value = '1';
+  setDurations();
+  selectService('standard');
+}
+fields.reservationForm.addEventListener('reset', event => {
+  event.preventDefault();
+  resetBooking();
+});
+document.querySelector('.brand img').addEventListener('error', event => {
+  event.currentTarget.hidden = true;
+});
+if (document.querySelector('.brand img').complete && !document.querySelector('.brand img').naturalWidth) {
+  document.querySelector('.brand img').hidden = true;
+}
+resetBooking();
+setLanguage();
+fields.reservationForm.hidden = false;
+</script>
+</body>
+</html>
