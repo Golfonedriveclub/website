@@ -71,10 +71,14 @@
   .tier-benefits { margin:0; text-align:start; color:#4d5662; font-size:.94rem; }
   .membership-note { font-size:.94rem; max-width:72ch; }
   @media(max-width:460px) { .membership-grid { grid-template-columns:minmax(0,1fr); } }
+  .back-to-top { position:fixed; right:max(1rem, env(safe-area-inset-right)); bottom:calc(1rem + env(safe-area-inset-bottom)); z-index:5; min-height:44px; display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .85rem; background:var(--gold); color:var(--navy); border:1px solid var(--navy); border-radius:999px; box-shadow:0 3px 12px #101d3030; font-weight:750; text-decoration:none; }
+  .back-to-top[hidden] { display:none; }
+  .back-to-top:hover { background:#e4cca1; }
+  @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 </style>
 </head>
 <body>
-<header id="home">
+<header id="home" tabindex="-1">
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#home"><img src="G.png" alt="" width="72" height="72">Golf One Drive Club</a>
@@ -204,6 +208,10 @@
   </div></section>
 </main>
 <footer><div class="wrap"><p>© Golf One Drive Club</p></div></footer>
+<a class="back-to-top" id="back-to-top" href="#home" hidden>
+  <span aria-hidden="true">↑</span>
+  <span data-en="Back to top" data-th="กลับด้านบน" data-cn="返回顶部">Back to top</span>
+</a>
 <script>
 'use strict';
 const languageSelect = document.getElementById('language');
@@ -219,7 +227,15 @@ function setLanguage() {
 }
 languageSelect.addEventListener('change', setLanguage);
 setLanguage();
+const topLink = document.getElementById('back-to-top');
+const home = document.getElementById('home');
+function updateTopLink() {
+  topLink.hidden = home.getBoundingClientRect().bottom > 0;
+}
+window.addEventListener('scroll', updateTopLink, { passive:true });
+window.addEventListener('resize', updateTopLink);
+window.addEventListener('pageshow', updateTopLink);
+updateTopLink();
 </script>
 </body>
 </html>
-
